@@ -120,6 +120,7 @@ function reveal(){
   $('#agentTitle').textContent=u.agentRecruit.title;$('#agentText').textContent=u.agentRecruit.text;$('#agentBtn').href=C.AGENT_APP_URL;
   const k=u.contact,isNum=v=>/^[0-9 +\-]{8,}$/.test(v||'');
   const items=[['phone','โทรศัพท์',isNum(k.phone)?`<a href="tel:${esc(k.phone.replace(/[^0-9+]/g,''))}">${esc(k.phone)}</a>`:esc(k.phone)],
+    ...(k.officePhone?[['phone','โทรศัพท์สำนักงาน',isNum(k.officePhone)?`<a href="tel:${esc(k.officePhone.replace(/[^0-9+]/g,''))}">${esc(k.officePhone)}</a>`:esc(k.officePhone)]]:[]),
     ['line','LINE',esc(k.line)],['facebook','Facebook',esc(k.facebook)],['address','ที่อยู่',esc(k.address)],['hours','เวลาทำการ',esc(k.hours)]];
   $('#contactBox').innerHTML=items.map(([i,l,v])=>`<div class="c-card reveal"><span class="ico">${CONTACT_ICONS[i]}</span><div><small>${l}</small><strong>${v}</strong></div></div>`).join('');
   plans=await loadPlans();renderCats();renderPlans();renderPicked();reveal();

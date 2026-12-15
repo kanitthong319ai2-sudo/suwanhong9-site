@@ -186,3 +186,6 @@ footer a{color:#fff}
 .member.lead .ph span{color:var(--gold2);border-color:#f5b30166}
 .member .info{flex:1}
 @media (max-width:860px){.member.lead{flex-direction:column;text-align:center}.member.lead .frame{width:min(240px,70%)}}
+
+/* photo fix: รูปต้องเต็มกรอบ ชนะกฎเดิมของ .member img */
+.member .frame img,.member.lead .frame img{width:100%;height:100%;border-radius:0;margin:0;object-fit:cover;object-position:center top}
