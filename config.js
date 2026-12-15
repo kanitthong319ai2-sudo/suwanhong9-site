@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   // ปลายทางรับฟอร์ม "สนใจแบบประกัน" (Apps Script web app ที่เขียนลง Sheet) เว้นว่าง = ยังไม่เปิดรับ
   LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbxeVhlxvT0yd0BmOzLlztbwq1872aMt5otfDrv5he7CH-3sAjrMAmiJ6PwESlJHkSRKlA/exec",
   // หลังบ้านผู้สนใจประกัน (ตามที่เจ้าของสั่งให้ใช้ลิงก์นี้ — หน้ามีช่องรหัสของตัวเองอีกชั้น)
-  LEADS_ADMIN_URL: "https://script.google.com/macros/s/AKfycbxeVhlxvT0yd0BmOzLlztbwq1872aMt5otfDrv5he7CH-3sAjrMAmiJ6PwESlJHkSRKlA/exec?admin=fxVhYZDVSWje525viJRxWMbQUe4v",
+  LEADS_ADMIN_URL: "https://script.google.com/macros/s/AKfycbxeVhlxvT0yd0BmOzLlztbwq1872aMt5otfDrv5he7CH-3sAjrMAmiJ6PwESlJHkSRKlA/exec?admin=yaQVaRULE2RuxZhCRc2kymzNKN8b",
   // เบอร์ Call Center ของบริษัท (แสดงบนเว็บทางการ)
   COMPANY_HOTLINE: "1159"
 };
