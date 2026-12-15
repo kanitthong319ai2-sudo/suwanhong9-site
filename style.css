@@ -208,3 +208,16 @@ footer a{color:#fff}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(2rem,3.9vw,3rem);text-wrap:balance}
 @media (max-width:860px){.hero h1{font-size:clamp(2rem,8vw,2.6rem)}}
+
+/* team photo on top of the site + captions */
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px}
+.hero-fig{margin:0;width:100%;max-width:540px;justify-self:end}
+.hero-photo.sq{aspect-ratio:1/1}
+.hero-photo.sq img{height:100%;object-fit:cover}
+.hero-photo{position:relative}
+.hero-photo::after{content:"";position:absolute;inset:8px;border-radius:19px;border:1px solid #ffffff55;pointer-events:none}
+figcaption{text-align:center;color:var(--mut);font-size:.8rem;margin-top:10px;letter-spacing:.04em}
+figcaption::before,figcaption::after{content:"";display:inline-block;width:26px;height:1px;background:#f5b30188;vertical-align:middle;margin:0 10px}
+.agent-fig{margin:0 auto 28px;max-width:860px}
+@media (max-width:860px){.hero-fig{order:-1;justify-self:center;max-width:420px}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-fig{order:-1;justify-self:center;max-width:440px}.hero{padding-top:36px}}
