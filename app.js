@@ -16,6 +16,9 @@ const ICONS = {
   _: svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/>')
 };
 const icon = c => ICONS[c] || ICONS._;
+const ACCENT = {'สุขภาพ':'#2ee6a6','โรคร้ายแรง':'#ff5fa2','ตลอดชีพ':'#4aa8ff','สะสมทรัพย์':'#ffc531','ควบการลงทุน':'#b58cff','บำนาญ':'#ff9b45','อุบัติเหตุ':'#ff6b6b'};
+const accent = c => ACCENT[c] || '#4aa8ff';
+const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 const CONTACT_ICONS = {
   phone: svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/>'),
   line: svg('<path d="M21 11.500a8.400 8.400 0 0 1-9 8.400 8.500 8.500 0 0 1-3.700-.8L3 21l1.900-5.300A8.400 8.400 0 1 1 21 11.500z"/>'),
@@ -49,13 +52,22 @@ function renderPlans(){
   const list=plans.filter(p=>(cat==='ทั้งหมด'||p.category===cat)&&(!q||(p.name+' '+p.highlight+' '+p.category).toLowerCase().includes(q)));
   $('#empty').hidden=list.length>0;
   $('#grid').innerHTML=list.map(p=>`
-   <article class="card ${chosen.has(p.name)?'sel':''}">
+   <article class="card ${chosen.has(p.name)?'sel':''}" style="--a:${accent(p.category)}">
      <div class="top"><span class="ico">${icon(p.category)}</span><span class="tag">${esc(p.category)}</span></div>
      <h3>${esc(p.name)}</h3>
      <p>${esc(p.highlight)}</p>
      <div class="row"><label class="pick"><input type="checkbox" data-n="${esc(p.name)}" ${chosen.has(p.name)?'checked':''}> สนใจแบบนี้</label>
      ${p.url?`<a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">รายละเอียดทางการ ›</a>`:''}</div>
    </article>`).join('');
+}
+function renderCats(){
+  const cats=[...new Set(plans.map(p=>p.category))];
+  $('#cats-grid').innerHTML=cats.map(c=>{
+    const ps=plans.filter(p=>p.category===c);
+    return `<button class="tile reveal" data-c="${esc(c)}" style="--a:${accent(c)}">
+      <span class="ico">${icon(c)}</span><strong>${esc(c)}</strong><small>${ps.length} แบบ</small>
+      <ul>${ps.slice(0,3).map(p=>`<li>${CHECK}<span>${esc(p.name)}</span></li>`).join('')}</ul>
+      <em>ดูทั้งหมด ›</em></button>`}).join('');
 }
 function renderPicked(){
   const names=[...chosen];
@@ -65,6 +77,7 @@ function renderPicked(){
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){cat=c.dataset.c;renderPlans()}
+  const t=e.target.closest('.tile');if(t){cat=t.dataset.c;query='';$('#q').value='';renderPlans();$('#plans').scrollIntoView({behavior:'smooth'})}
 });
 document.addEventListener('change',e=>{
   const n=e.target.dataset&&e.target.dataset.n;
@@ -109,5 +122,5 @@ function reveal(){
     ['line','LINE',esc(k.line)],['facebook','Facebook',esc(k.facebook)],['address','ที่อยู่',esc(k.address)],['hours','เวลาทำการ',esc(k.hours)],
     ['phone','Call Center บริษัท',`<a href="tel:${esc(C.COMPANY_HOTLINE)}">${esc(C.COMPANY_HOTLINE)}</a>`]];
   $('#contactBox').innerHTML=items.map(([i,l,v])=>`<div class="c-card reveal"><span class="ico">${CONTACT_ICONS[i]}</span><div><small>${l}</small><strong>${v}</strong></div></div>`).join('');
-  plans=await loadPlans();renderPlans();renderPicked();reveal();
+  plans=await loadPlans();renderCats();renderPlans();renderPicked();reveal();
 })();
