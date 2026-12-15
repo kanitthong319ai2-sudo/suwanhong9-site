@@ -115,7 +115,7 @@ form label.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--
 
 /* team */
 .about-text{max-width:760px;color:var(--mut);font-size:1.05rem;margin:0 0 30px}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .member{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center;transition:.2s}
 .member:hover{box-shadow:0 0 30px #1e88e533;transform:translateY(-3px);border-color:#7cc4ff66}
 .member.lead{grid-column:1/-1;display:flex;gap:24px;align-items:center;text-align:left;border-color:var(--gold);background:linear-gradient(135deg,#f5b30118,var(--glass));box-shadow:0 0 30px #f5b30126}
@@ -171,3 +171,18 @@ footer a{color:#fff}
   .pillars{border-radius:22px}
   .pillars span{flex-basis:45%;border:0}
 }
+
+/* team photo frames */
+.member{display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:center}
+.frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:2px dashed #7cc4ff77;background:linear-gradient(160deg,#0f2b63,#071a3f);box-shadow:inset 0 0 40px #1e88e522}
+.frame::after{content:"";position:absolute;inset:6px;border-radius:11px;border:1px solid #ffffff1f;pointer-events:none}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:14px}
+.ph svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:62%;height:auto;fill:#7cc4ff33}
+.ph span{position:relative;font-size:.78rem;font-weight:600;color:var(--sky);background:#06143bcc;border:1px solid #7cc4ff55;padding:2px 12px;border-radius:999px}
+.member.lead{grid-column:1/-1;flex-direction:row;align-items:center;text-align:left;gap:28px}
+.member.lead .frame{width:190px;flex:none;border:2px solid var(--gold);box-shadow:0 0 30px #f5b30133}
+.member.lead .ph svg{fill:#f5b30133}
+.member.lead .ph span{color:var(--gold2);border-color:#f5b30166}
+.member .info{flex:1}
+@media (max-width:860px){.member.lead{flex-direction:column;text-align:center}.member.lead .frame{width:min(240px,70%)}}

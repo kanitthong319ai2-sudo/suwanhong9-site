@@ -115,7 +115,8 @@ function reveal(){
   document.title=`${u.name} | ${u.company}`;
   $('#brand').textContent=u.name;$('#heroTitle').textContent=u.name;$('#company').textContent=u.company;$('#tagline').textContent=u.tagline;
   $('#aboutText').textContent=u.about;
-  $('#team').innerHTML=u.team.map((t,i)=>`<div class="member reveal ${i===0?'lead':''}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:`<div class="avatar">${esc((t.role||'').slice(0,1))}</div>`}<div><b>${esc(t.name)}</b><span class="role">${esc(t.role)}</span><br><span class="note">โทร: ${esc(t.phone)}<br>ใบอนุญาต: ${esc(t.license)}</span></div></div>`).join('');
+  const SIL=`<svg viewBox="0 0 100 125" aria-hidden="true"><circle cx="50" cy="46" r="20"/><path d="M12 125c0-27 17-44 38-44s38 17 38 44z"/></svg>`;
+  $('#team').innerHTML=u.team.map((t,i)=>`<div class="member reveal ${i===0?'lead':''}"><div class="frame">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}" loading="lazy">`:`<div class="ph">${SIL}<span>รอรูปภาพ</span></div>`}</div><div class="info"><b>${esc(t.name)}</b><span class="role">${esc(t.role)}</span><br><span class="note">โทร: ${esc(t.phone)}<br>ใบอนุญาต: ${esc(t.license)}</span></div></div>`).join('');
   $('#agentTitle').textContent=u.agentRecruit.title;$('#agentText').textContent=u.agentRecruit.text;$('#agentBtn').href=C.AGENT_APP_URL;
   const k=u.contact,isNum=v=>/^[0-9 +\-]{8,}$/.test(v||'');
   const items=[['phone','โทรศัพท์',isNum(k.phone)?`<a href="tel:${esc(k.phone.replace(/[^0-9+]/g,''))}">${esc(k.phone)}</a>`:esc(k.phone)],
