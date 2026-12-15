@@ -255,3 +255,7 @@ figcaption::before,figcaption::after{content:"";display:inline-block;width:26px;
 @media (max-width:860px){.nav-admin{margin:8px 0 0;align-self:flex-start}}
 input[type=password]{width:100%;padding:12px 14px;border:1.5px solid #ffffff2e;border-radius:12px;font:inherit;color:#fff;background:#06143399;transition:.2s}
 input[type=password]:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #f5b30033}
+#adminLinks{display:grid;gap:14px}
+#adminMsg{min-height:1.2em;font-size:.92rem;color:var(--gold)}
+.modal-card form{border-top:0;padding-top:0}
+#adminLinks[hidden],#adminGate[hidden]{display:none}

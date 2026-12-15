@@ -147,16 +147,32 @@ function reveal(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
 })();
 
-// ปุ่ม Admin: ลิงก์ตรงไปหน้าหลังบ้าน (แต่ละหน้ามีช่องใส่รหัสของตัวเอง)
+// ปุ่ม Admin: ต้องใส่รหัสผ่านก่อน ลิงก์หลังบ้านถูกเข้ารหัส (AES-GCM) ถอดได้เมื่อรหัสผ่านถูกเท่านั้น
 (function(){
-  const m=document.getElementById('adminModal');let opener=null;
-  const open=e=>{opener=e.currentTarget;m.hidden=false;document.body.style.overflow='hidden';
-    document.getElementById('adminAgent').href=C.AGENT_APP_URL+'?page=admin';
-    document.getElementById('adminLeads').href=C.LEADS_ADMIN_URL||'#';
-    document.getElementById('adminAgent').focus()};
-  const close=()=>{m.hidden=true;document.body.style.overflow='';opener&&opener.focus()};
+  const m=document.getElementById('adminModal'),gate=document.getElementById('adminGate'),links=document.getElementById('adminLinks'),
+    pass=document.getElementById('adminPass'),msg=document.getElementById('adminMsg');let opener=null;
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function unlock(pw){
+    const V=C.ADMIN_VAULT;if(!V)throw new Error('novault');
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(V.salt),iterations:V.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.iv)},key,b64(V.data));
+    return new TextDecoder().decode(buf);
+  }
+  const reset=()=>{gate.hidden=false;links.hidden=true;pass.value='';msg.textContent='';document.getElementById('adminLeads').removeAttribute('href')};
+  const open=e=>{opener=e.currentTarget;reset();m.hidden=false;document.body.style.overflow='hidden';pass.focus()};
+  const close=()=>{m.hidden=true;reset();document.body.style.overflow='';opener&&opener.focus()};
   ['adminBtn','adminBtn2'].forEach(id=>document.getElementById(id).addEventListener('click',open));
   document.getElementById('adminClose').addEventListener('click',close);
   m.addEventListener('click',e=>{if(e.target===m)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+  gate.addEventListener('submit',async e=>{
+    e.preventDefault();const pw=pass.value;if(!pw){msg.textContent='กรุณาใส่รหัสผ่าน';return}
+    msg.textContent='กำลังตรวจสอบ...';
+    try{const url=await unlock(pw);
+      document.getElementById('adminLeads').href=url;
+      document.getElementById('adminAgent').href=C.AGENT_APP_URL+'?page=admin';
+      gate.hidden=true;links.hidden=false;pass.value='';msg.textContent='';
+    }catch(_){msg.textContent='รหัสผ่านไม่ถูกต้อง';pass.select()}
+  });
 })();

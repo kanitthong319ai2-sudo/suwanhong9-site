@@ -151,8 +151,15 @@
     <button class="lb-close" id="adminClose" type="button" aria-label="ปิด">&times;</button>
     <h3 id="adminTitle">เข้าสู่ระบบหลังบ้าน</h3>
     <p class="note">สำหรับเจ้าของหน่วยเท่านั้น</p>
-    <a class="btn solid" id="adminAgent">ผู้สมัครตัวแทน</a>
-    <a class="btn gold" id="adminLeads">ผู้สนใจประกัน</a>
+    <form id="adminGate" autocomplete="off">
+      <label>รหัสผ่าน<input type="password" id="adminPass" placeholder="ใส่รหัสผ่านเพื่อเข้าหลังบ้าน" autocomplete="off"></label>
+      <button class="btn gold" type="submit">ปลดล็อก</button>
+      <div id="adminMsg" role="status"></div>
+    </form>
+    <div id="adminLinks" hidden>
+      <a class="btn solid" id="adminAgent">ผู้สมัครตัวแทน</a>
+      <a class="btn gold" id="adminLeads">ผู้สนใจประกัน</a>
+    </div>
   </div>
 </div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
