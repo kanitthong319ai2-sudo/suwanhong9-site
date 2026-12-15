@@ -4,66 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>หน่วยสุวรรณหงส์ 9 | กรุงไทย-แอกซ่า ประกันชีวิต</title>
-<meta name="description" content="หน่วยสุวรรณหงส์ 9 ตัวแทนกรุงไทย-แอกซ่า ประกันชีวิต: ดูแบบประกัน สนใจให้ติดต่อกลับ และสมัครเป็นตัวแทน">
+<meta name="description" content="หน่วยสุวรรณหงส์ 9 ตัวแทนกรุงไทย-แอกซ่า ประกันชีวิต: ดูแบบประกัน ฝากข้อมูลให้ติดต่อกลับ และสมัครเป็นตัวแทน">
+<meta name="theme-color" content="#0a2e6e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <b id="brand">หน่วยสุวรรณหงส์ 9</b>
-  <nav><a href="#plans">แบบประกัน</a><a href="#interest">สนใจประกัน</a><a href="#about">เกี่ยวกับเรา</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a></nav>
-</div></header>
 
-<div class="hero"><div class="wrap">
-  <h1 id="heroTitle">หน่วยสุวรรณหงส์ 9</h1>
-  <p id="tagline"></p>
-  <a class="btn" href="#plans">ดูแบบประกัน</a><a class="btn alt" href="#agent">สมัครเป็นตัวแทน</a>
-</div></div>
-
-<section id="plans"><div class="wrap">
-  <h2>แบบประกันกรุงไทย-แอกซ่า</h2>
-  <p class="sub">เลือกแบบที่สนใจ แล้วให้ทีมงานติดต่อกลับเพื่อแนะนำแผนที่เหมาะกับคุณ</p>
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section id="interest"><div class="wrap">
-  <h2>สนใจแบบประกัน</h2>
-  <p class="sub">ติ๊กเลือกแบบประกันด้านบน แล้วฝากข้อมูลไว้ ตัวแทนจะติดต่อกลับ (ยังไม่ใช่การสมัครซื้อ)</p>
-  <div class="panel">
-    <p>แบบที่เลือก: <span id="picked">ยังไม่ได้เลือก</span></p>
-    <form id="leadForm">
-      <input type="text" id="fName" placeholder="ชื่อ-นามสกุล" required>
-      <input type="tel" id="fPhone" placeholder="เบอร์โทรศัพท์" required pattern="[0-9 +-]{9,15}">
-      <select id="fTime"><option>ติดต่อได้ทุกเวลา</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>ช่วงเย็น</option></select>
-      <textarea id="fNote" rows="2" placeholder="ข้อความเพิ่มเติม (ถ้ามี)"></textarea>
-      <label class="note"><input type="checkbox" id="fPdpa" required> ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้นเพื่อการติดต่อกลับเกี่ยวกับผลิตภัณฑ์ประกันชีวิตเท่านั้น <span class="todo">[รอยืนยัน: ข้อความ PDPA ฉบับทางการ]</span></label>
-      <input type="text" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn solid" type="submit">ส่งความสนใจ</button>
-      <div id="msg"></div>
-    </form>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span id="brand">หน่วยสุวรรณหงส์ 9</span></a>
+    <button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a href="#plans">แบบประกัน</a><a href="#interest">ฝากข้อมูล</a><a href="#about">เกี่ยวกับเรา</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a>
+    </nav>
   </div>
-</div></section>
+</header>
 
-<section id="about"><div class="wrap">
-  <h2>เกี่ยวกับหน่วย</h2>
-  <div class="two">
-    <div class="panel"><p id="aboutText"></p></div>
-    <div class="panel"><h3 style="margin-top:0">ทีมงาน</h3><div id="team"></div></div>
+<main>
+<section class="hero">
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow" id="company">กรุงไทย-แอกซ่า ประกันชีวิต</span>
+      <h1 id="heroTitle">หน่วยสุวรรณหงส์ 9</h1>
+      <p id="tagline"></p>
+      <div class="cta">
+        <a class="btn gold" href="#plans">ดูแบบประกัน</a>
+        <a class="btn ghost" href="#agent">สมัครเป็นตัวแทน</a>
+      </div>
+    </div>
+    <aside class="steps-card" aria-label="ขั้นตอนการใช้บริการ">
+      <h2>เริ่มต้นง่ายๆ 3 ขั้นตอน</h2>
+      <ol>
+        <li><b>1</b><div><strong>เลือกแบบประกัน</strong><span>ดูแบบที่สนใจแล้วติ๊กเลือก</span></div></li>
+        <li><b>2</b><div><strong>ฝากข้อมูลติดต่อ</strong><span>ชื่อและเบอร์โทรที่สะดวก</span></div></li>
+        <li><b>3</b><div><strong>ตัวแทนติดต่อกลับ</strong><span>แนะนำแผนให้เหมาะกับคุณ</span></div></li>
+      </ol>
+    </aside>
   </div>
-</div></section>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30s480 50 720 10V80H0z" fill="#f2f8ff"/></svg>
+</section>
 
-<section id="agent"><div class="wrap">
-  <h2 id="agentTitle">สมัครเป็นตัวแทน</h2>
-  <div class="panel"><p id="agentText"></p><a class="btn solid" id="agentBtn" target="_blank" rel="noopener">เปิดแอปสมัครตัวแทน</a></div>
-</div></section>
+<section id="plans" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">ผลิตภัณฑ์</span><h2>แบบประกันกรุงไทย-แอกซ่า</h2>
+      <p class="sub">เลือกแบบที่สนใจ แล้วให้ทีมงานติดต่อกลับเพื่อแนะนำแผนที่เหมาะกับคุณ</p></div>
+    <div class="tools reveal">
+      <div class="filters" id="filters" role="tablist"></div>
+      <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="ค้นหาแบบประกัน"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>ไม่พบแบบประกันที่ค้นหา</p>
+  </div>
+</section>
 
-<section id="contact"><div class="wrap">
-  <h2>ติดต่อเรา</h2>
-  <div class="panel" id="contactBox"></div>
-</div></section>
+<section id="interest" class="sec alt">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <span class="kicker">ฝากข้อมูล</span><h2>สนใจแบบประกัน?</h2>
+      <p class="sub">ฝากข้อมูลไว้ ตัวแทนจะติดต่อกลับเพื่อให้คำแนะนำ การส่งฟอร์มนี้ยังไม่ใช่การสมัครซื้อประกัน</p>
+      <div class="picked-box"><span class="note">แบบที่เลือก</span><div id="picked" class="picked-list">ยังไม่ได้เลือก</div></div>
+    </div>
+    <div class="panel reveal">
+      <form id="leadForm">
+        <label>ชื่อ-นามสกุล<input type="text" id="fName" required autocomplete="name"></label>
+        <label>เบอร์โทรศัพท์<input type="tel" id="fPhone" required pattern="[0-9 +\-]{9,15}" inputmode="tel" autocomplete="tel"></label>
+        <label>ช่วงเวลาที่สะดวก<select id="fTime"><option>ติดต่อได้ทุกเวลา</option><option>ช่วงเช้า</option><option>ช่วงบ่าย</option><option>ช่วงเย็น</option></select></label>
+        <label>ข้อความเพิ่มเติม (ถ้ามี)<textarea id="fNote" rows="2"></textarea></label>
+        <input type="text" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <label class="check"><input type="checkbox" id="fPdpa" required><span>ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้นเพื่อการติดต่อกลับเกี่ยวกับผลิตภัณฑ์ประกันชีวิตเท่านั้น <em class="todo">[รอยืนยัน: ข้อความ PDPA ฉบับทางการ]</em></span></label>
+        <button class="btn solid" type="submit">ส่งความสนใจ</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">เกี่ยวกับเรา</span><h2>ทีมสุวรรณหงส์ 9</h2></div>
+    <p class="about-text reveal" id="aboutText"></p>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
+<section id="agent" class="sec">
+  <div class="wrap">
+    <div class="banner reveal">
+      <div><span class="kicker light">ร่วมงานกับเรา</span><h2 id="agentTitle">สมัครเป็นตัวแทน</h2><p id="agentText"></p></div>
+      <a class="btn gold" id="agentBtn" target="_blank" rel="noopener">เปิดแอปสมัครตัวแทน</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">ติดต่อ</span><h2>ติดต่อเรา</h2></div>
+    <div class="contact-grid" id="contactBox"></div>
+  </div>
+</section>
+</main>
+
+<div class="pickbar" id="pickbar" hidden>
+  <span id="pickcount"></span><a class="btn gold small" href="#interest">ฝากข้อมูล</a>
+</div>
 
 <footer><div class="wrap">
-  <p>เว็บไซต์นี้จัดทำโดยตัวแทน เพื่อให้ข้อมูลเบื้องต้นเท่านั้น ไม่ใช่เว็บไซต์ทางการของบริษัท รายละเอียดความคุ้มครอง เบี้ย และเงื่อนไขเป็นไปตามกรมธรรม์และข้อมูลทางการของ <a style="color:#fff" href="https://www.krungthai-axa.co.th" target="_blank" rel="noopener">กรุงไทย-แอกซ่า ประกันชีวิต</a> การทำประกันมีค่าใช้จ่ายและเงื่อนไข ควรศึกษารายละเอียดก่อนตัดสินใจ <span class="todo">[รอยืนยัน: ข้อความกำกับตามข้อกำหนดบริษัท/คปภ.]</span></p>
+  <p>เว็บไซต์นี้จัดทำโดยตัวแทน เพื่อให้ข้อมูลเบื้องต้นเท่านั้น ไม่ใช่เว็บไซต์ทางการของบริษัท รายละเอียดความคุ้มครอง เบี้ย และเงื่อนไขเป็นไปตามกรมธรรม์และข้อมูลทางการของ <a href="https://www.krungthai-axa.co.th" target="_blank" rel="noopener">กรุงไทย-แอกซ่า ประกันชีวิต</a> การทำประกันมีค่าใช้จ่ายและเงื่อนไข ควรศึกษารายละเอียดก่อนตัดสินใจ <em class="todo">[รอยืนยัน: ข้อความกำกับตามข้อกำหนดบริษัท/คปภ.]</em></p>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

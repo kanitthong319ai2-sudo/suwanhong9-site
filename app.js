@@ -2,9 +2,29 @@ const C = window.SITE_CONFIG;
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chosen = new Set();
-let plans = [], cat = 'ทั้งหมด';
+let plans = [], cat = 'ทั้งหมด', query = '';
 
-function csv(text){ // CSV parser รองรับเครื่องหมายคำพูด
+const svg = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = {
+  'สุขภาพ': svg('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'),
+  'โรคร้ายแรง': svg('<path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6l-8-3z"/><path d="M12 9v6M9 12h6"/>'),
+  'ตลอดชีพ': svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  'สะสมทรัพย์': svg('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
+  'ควบการลงทุน': svg('<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+  'บำนาญ': svg('<path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.100-5 3 2.200 2.800 5 3.500 5 1.600 5 3.500-2.200 3-5 3-5-1.100-5-3"/>'),
+  'อุบัติเหตุ': svg('<path d="M12 2 3 20h18L12 2z"/><path d="M12 9v5M12 17.500v.01"/>'),
+  _: svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/>')
+};
+const icon = c => ICONS[c] || ICONS._;
+const CONTACT_ICONS = {
+  phone: svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/>'),
+  line: svg('<path d="M21 11.500a8.400 8.400 0 0 1-9 8.400 8.500 8.500 0 0 1-3.700-.8L3 21l1.900-5.300A8.400 8.400 0 1 1 21 11.500z"/>'),
+  facebook: svg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+  address: svg('<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'),
+  hours: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+};
+
+function csv(text){
   const rows=[];let r=[],f='',q=false;
   for(let i=0;i<text.length;i++){const c=text[i];
     if(q){ if(c=='"'&&text[i+1]=='"'){f+='"';i++} else if(c=='"') q=false; else f+=c }
@@ -21,18 +41,43 @@ async function loadPlans(){
   }
   return (await (await fetch('data/plans.json')).json()).filter(p=>p.show!==false);
 }
+
 function renderPlans(){
   const cats=['ทั้งหมด',...new Set(plans.map(p=>p.category))];
   $('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  $('#grid').innerHTML=plans.filter(p=>cat==='ทั้งหมด'||p.category===cat).map(p=>`
-   <div class="card"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3>
-   <p>${esc(p.highlight)}</p>
-   <div class="row"><label><input type="checkbox" data-n="${esc(p.name)}" ${chosen.has(p.name)?'checked':''}> สนใจแบบนี้</label>
-   ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">รายละเอียดทางการ</a>`:''}</div></div>`).join('');
+  const q=query.trim().toLowerCase();
+  const list=plans.filter(p=>(cat==='ทั้งหมด'||p.category===cat)&&(!q||(p.name+' '+p.highlight+' '+p.category).toLowerCase().includes(q)));
+  $('#empty').hidden=list.length>0;
+  $('#grid').innerHTML=list.map(p=>`
+   <article class="card ${chosen.has(p.name)?'sel':''}">
+     <div class="top"><span class="ico">${icon(p.category)}</span><span class="tag">${esc(p.category)}</span></div>
+     <h3>${esc(p.name)}</h3>
+     <p>${esc(p.highlight)}</p>
+     <div class="row"><label class="pick"><input type="checkbox" data-n="${esc(p.name)}" ${chosen.has(p.name)?'checked':''}> สนใจแบบนี้</label>
+     ${p.url?`<a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">รายละเอียดทางการ ›</a>`:''}</div>
+   </article>`).join('');
 }
-document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){cat=c.dataset.c;renderPlans()}});
-document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.n;if(n){e.target.checked?chosen.add(n):chosen.delete(n);$('#picked').textContent=chosen.size?[...chosen].join(', '):'ยังไม่ได้เลือก'}});
+function renderPicked(){
+  const names=[...chosen];
+  $('#picked').innerHTML=names.length?names.map(n=>`<span class="pill">${esc(n)}</span>`).join(''):'ยังไม่ได้เลือก';
+  $('#pickbar').hidden=!names.length;
+  $('#pickcount').textContent=`เลือกแล้ว ${names.length} แบบ`;
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){cat=c.dataset.c;renderPlans()}
+});
+document.addEventListener('change',e=>{
+  const n=e.target.dataset&&e.target.dataset.n;
+  if(n){e.target.checked?chosen.add(n):chosen.delete(n);e.target.closest('.card').classList.toggle('sel',e.target.checked);renderPicked()}
+});
+$('#q').addEventListener('input',e=>{query=e.target.value;renderPlans()});
 
+// mobile menu
+const burger=$('#burger'),nav=$('#nav');
+burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+// form
 $('#leadForm').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#msg');
   if(!C.LEAD_ENDPOINT){m.textContent='ระบบรับข้อมูลยังไม่เปิดใช้งาน กรุณาติดต่อทีมงานตามช่องทางด้านล่าง';return}
@@ -40,19 +85,29 @@ $('#leadForm').addEventListener('submit',async e=>{
   try{
     await fetch(C.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({
       name:$('#fName').value,phone:$('#fPhone').value,time:$('#fTime').value,note:$('#fNote').value,plans:[...chosen],website:$('#fWeb').value,pdpa:true,at:new Date().toISOString()})});
-    m.textContent='ส่งเรียบร้อย ทีมงานจะติดต่อกลับค่ะ/ครับ';e.target.reset();chosen.clear();$('#picked').textContent='ยังไม่ได้เลือก';renderPlans();
+    m.textContent='ส่งเรียบร้อย ทีมงานจะติดต่อกลับค่ะ/ครับ';e.target.reset();chosen.clear();renderPicked();renderPlans();
   }catch(err){m.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่หรือติดต่อทีมงานโดยตรง'}
 });
+
+// reveal on scroll
+function reveal(){
+  const els=document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
 
 (async()=>{
   const u=await (await fetch('data/unit.json')).json();
   document.title=`${u.name} | ${u.company}`;
-  $('#brand').textContent=u.name;$('#heroTitle').textContent=`${u.name} · ${u.company}`;$('#tagline').textContent=u.tagline;
+  $('#brand').textContent=u.name;$('#heroTitle').textContent=u.name;$('#company').textContent=u.company;$('#tagline').textContent=u.tagline;
   $('#aboutText').textContent=u.about;
-  $('#team').innerHTML=u.team.map((t,i)=>`<div class="member ${i===0?'lead':''}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:`<div class="avatar">${esc((t.role||'').slice(0,1))}</div>`}<div><b>${esc(t.name)}</b><br>${esc(t.role)}<br><span class="note">โทร: ${esc(t.phone)} · ใบอนุญาต: ${esc(t.license)}</span></div></div>`).join('');
+  $('#team').innerHTML=u.team.map((t,i)=>`<div class="member reveal ${i===0?'lead':''}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:`<div class="avatar">${esc((t.role||'').slice(0,1))}</div>`}<div><b>${esc(t.name)}</b><span class="role">${esc(t.role)}</span><br><span class="note">โทร: ${esc(t.phone)}<br>ใบอนุญาต: ${esc(t.license)}</span></div></div>`).join('');
   $('#agentTitle').textContent=u.agentRecruit.title;$('#agentText').textContent=u.agentRecruit.text;$('#agentBtn').href=C.AGENT_APP_URL;
-  const k=u.contact;
-  $('#contactBox').innerHTML=`<p>โทร: ${esc(k.phone)}<br>LINE: ${esc(k.line)}<br>Facebook: ${esc(k.facebook)}<br>ที่อยู่: ${esc(k.address)}<br>เวลาทำการ: ${esc(k.hours)}</p>
-   <p class="note">Call Center บริษัท: <a href="tel:${esc(C.COMPANY_HOTLINE)}">${esc(C.COMPANY_HOTLINE)}</a></p>`;
-  plans=await loadPlans();renderPlans();
+  const k=u.contact,isNum=v=>/^[0-9 +\-]{8,}$/.test(v||'');
+  const items=[['phone','โทรศัพท์',isNum(k.phone)?`<a href="tel:${esc(k.phone.replace(/[^0-9+]/g,''))}">${esc(k.phone)}</a>`:esc(k.phone)],
+    ['line','LINE',esc(k.line)],['facebook','Facebook',esc(k.facebook)],['address','ที่อยู่',esc(k.address)],['hours','เวลาทำการ',esc(k.hours)],
+    ['phone','Call Center บริษัท',`<a href="tel:${esc(C.COMPANY_HOTLINE)}">${esc(C.COMPANY_HOTLINE)}</a>`]];
+  $('#contactBox').innerHTML=items.map(([i,l,v])=>`<div class="c-card reveal"><span class="ico">${CONTACT_ICONS[i]}</span><div><small>${l}</small><strong>${v}</strong></div></div>`).join('');
+  plans=await loadPlans();renderPlans();renderPicked();reveal();
 })();
