@@ -125,7 +125,8 @@ function reveal(){
     ['line','LINE',esc(k.line)],['facebook','Facebook',esc(k.facebook)],['address','ที่อยู่',esc(k.address)],['hours','เวลาทำการ',esc(k.hours)]];
   $('#contactBox').innerHTML=items.map(([i,l,v])=>`<div class="c-card reveal"><span class="ico">${CONTACT_ICONS[i]}</span><div><small>${l}</small><strong>${v}</strong></div></div>`).join('');
   if(u.awardsTitle)$('#awardsTitle').textContent=u.awardsTitle;
-  const aw=u.awards||[];
+  // เรียงใหม่สุดก่อนตามช่อง date (YYYY-MM) รายการที่ไม่มี date ไว้ท้ายสุด
+  const aw=[...(u.awards||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   if(!aw.length)$('#awards').hidden=true;
   $('#awards-grid').innerHTML=aw.map((a,i)=>`<button class="award reveal" data-i="${i}" aria-label="ดูภาพขนาดใหญ่: ${esc(a.title)}">
     <span class="award-img"><img src="${esc(a.image)}" alt="${esc(a.alt||a.title)}" loading="lazy"></span>
