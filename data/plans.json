@@ -1,0 +1,263 @@
+[
+ {
+  "id": 1,
+  "name": "ดับเบิลชิลด์ เฮลท์ คอมโบ",
+  "category": "สุขภาพ",
+  "highlight": "ประกันสุขภาพสำเร็จรูป คุ้มครองสองชั้นทั้งค่ารักษาโรคร้ายแรงและแบบเงินก้อน ทั้งกรณีผู้ป่วยใน (IPD) และผู้ป่วยนอก (OPD) ให้ความคุ้มครองโรคร้ายแรง 123 โรคแบบเงินก้อน",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/double-shield-health-combo",
+  "show": true
+ },
+ {
+  "id": 2,
+  "name": "Health Extra",
+  "category": "สุขภาพ",
+  "highlight": "แผนประกันสุขภาพสำเร็จรูป | แผนประกันที่จะมอบความอุ่นใจให้คุณ “พร้อมรับมือ” กับเรื่องสุขภาพสำหรับทุกวัยในครอบครัว เพราะไม่ว่าใครก็มีประกันสุขภาพได้กรุงไทย-แอกซ่า ประกันชีวิต",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/health-extra-package",
+  "show": true
+ },
+ {
+  "id": 3,
+  "name": "Health Ultra",
+  "category": "สุขภาพ",
+  "highlight": "แผนประกันเดียวที่ “พร้อมดูแลแบบครบครัน” ทุกเรื่องสุขภาพของคุณ ตอบโจทย์ทุกไลฟ์ สไตล์ ง่าย ด้วยความคุ้มครองแบบจัดเต็ม กรุงไทย-แอกซ่า ประกันชีวิต",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/health-ultra-package",
+  "show": true
+ },
+ {
+  "id": 4,
+  "name": "iHealthy Ultra",
+  "category": "สุขภาพ",
+  "highlight": "iHealthy Ultra: ประกันสุขภาพเหมาจ่าย เลือกแผนได้หลากหลาย คุ้มครองยาวถึง 99 ปี ครอบคลุมแพทย์ทางเลือก สุขภาพจิต ตั้งครรภ์ ฉุกเฉินต่างประเทศ ลดหย่อนภาษี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/ihealthy-ultra",
+  "show": true
+ },
+ {
+  "id": 5,
+  "name": "MEA Extra",
+  "category": "สุขภาพ",
+  "highlight": "MEA Extra ประกันสุขภาพคุ้มค่าทุกวัย เบาใจค่ารักษา คุ้มครองยาวนานถึง 90 ปี ค่าห้องหลากหลาย ครอบคลุมส่วนเกินสิทธิ พร้อมลดหย่อนภาษี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/mea-extra",
+  "show": true
+ },
+ {
+  "id": 6,
+  "name": "โรคร้ายโซชิลด์ (Roke Rai So Shield)",
+  "category": "สุขภาพ",
+  "highlight": "ประกันสุขภาพ ดูรายละเอียดความคุ้มครองที่หน้าแบบประกันทางการ",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/health-insurance-and-hospital-income/rokeraisoshield",
+  "show": true
+ },
+ {
+  "id": 7,
+  "name": "CI 123",
+  "category": "โรคร้ายแรง",
+  "highlight": "ประกันโรคร้ายแรง คุ้มครองครอบคลุมสูงสุด 123 โรคร้ายแรง ยาวนานตลอดชีวิต ตรวจพบความเสี่ยงก็เคลมได้ทันที ไม่ต้องรอให้เป็นโรคร้าย",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/ci-123",
+  "show": true
+ },
+ {
+  "id": 8,
+  "name": "iCare",
+  "category": "โรคร้ายแรง",
+  "highlight": "ประกันโรคร้ายแรง ที่ให้ความคุ้มครองเต็มเหนี่ยวถึง 100 อาการ เคลมได้หลายครั้ง รวมสูงสุดถึง 6 เท่าของจำนวนเงินเอาประกันภัย",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/icare",
+  "show": true
+ },
+ {
+  "id": 9,
+  "name": "iShield",
+  "category": "โรคร้ายแรง",
+  "highlight": "ทางเลือกใหม่ที่จะช่วยปกป้องความสุขของคุณและครอบครัวจากภัยโรคร้ายแรง วางแผนรับมือตั้งแต่วันนี้",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/ishield",
+  "show": true
+ },
+ {
+  "id": 10,
+  "name": "โรคร้ายเบาใจ (ประกันออนไลน์)",
+  "category": "โรคร้ายแรง",
+  "highlight": "ตรวจพบรับเงินก้อนสูงสุด 1 ล้านบาท คุ้มครองโรคมะเร็งและโรคร้ายแรงที่พบบ่อยรวม 9 กลุ่มโรค เคลมได้ทุกระยะ คุ้มครองกรณีเสียชีวิตทุกกรณีรวมสูงสุด 100% สมัครง่ายบนออนไลน์ไม่ต้องตรวจสุขภาพ",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/roke-rai-bao-jai/roke-rai-bao-jai",
+  "show": true
+ },
+ {
+  "id": 11,
+  "name": "อีซี่ โพรเทค 6",
+  "category": "ตลอดชีพ",
+  "highlight": "กำลังมองหาประกันชีวิตจ่ายสั้นคุ้มครองยาว? Easy Protect 6 จ่ายเบี้ยเพียง 6 ปี คุ้มครองชีวิตถึงอายุ 99 ปี ช่วยสร้างความมั่นคงทางการเงินและส่งต่อความคุ้มครองให้คนที่คุณรัก",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/easy-protect-6",
+  "show": true
+ },
+ {
+  "id": 12,
+  "name": "iSmart 80/6",
+  "category": "ตลอดชีพ",
+  "highlight": "iSmart 80/6 แผนชีวิตฉลาดคิดเพื่ออนาคต จ่ายเบี้ยสั้น 6 ปี คุ้มครองถึง 80 ปี รับเงินคืนทุกปี พร้อมความคุ้มครอง 200% และลดหย่อนภาษี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/ismart80-6",
+  "show": true
+ },
+ {
+  "id": 13,
+  "name": "ไลฟ์ โพรเทค+ (LifeProtect+)",
+  "category": "ตลอดชีพ",
+  "highlight": "แบบประกันตลอดชีพ | แบบประกัน LifeProtect+ มาพร้อม Protection Booster ความคุ้มครองส่วนเพิ่มในช่วงก่อนวัยเกษียณ เพื่อช่วยรองรับภาระของคุณ และดูแลครอบครัวในช่วงเวลาที่ต้องการความมั่นคงมากที่สุด",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/life-protect-plus",
+  "show": true
+ },
+ {
+  "id": 14,
+  "name": "LifeReady",
+  "category": "ตลอดชีพ",
+  "highlight": "LifeReady ประกันชีวิตตลอดชีพ คุ้มครองยาวนานถึง 99 ปี ให้คุณพร้อมวันนี้เพื่ออนาคต เลือกจ่ายเบี้ยยืดหยุ่น พร้อมลดหย่อนภาษีสูงสุด 1 แสนบาท",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/life-ready",
+  "show": true
+ },
+ {
+  "id": 15,
+  "name": "LifeTreasure",
+  "category": "ตลอดชีพ",
+  "highlight": "LifeTreasure ปกป้องเพื่อส่งมอบอย่างยั่งยืน ประกันชีวิตตลอดชีพ เลือกจ่ายเบี้ยได้ 6, 12, 18 ปี คุ้มครองยาวนาน ลดหย่อนภาษีได้สูงสุด",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/life-treasure",
+  "show": true
+ },
+ {
+  "id": 16,
+  "name": "WealthPlus Ready 90/8",
+  "category": "ตลอดชีพ",
+  "highlight": "ประกันตลอดชีพ คุ้มครองยาวถึงอายุ 90 ปี รับเงินคืนไวตั้งแต่ปีแรก 10% รับเงินก้อนสูงถึง 800% สมัครง่ายไม่ต้องตรวจสุขภาพ เพียงตอบคำถามสุขภาพ 3 ข้อ",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/wealthplus-ready-90-8",
+  "show": true
+ },
+ {
+  "id": 17,
+  "name": "เวิลด์คลาส เลกาซี 99/5 (Index Linked)",
+  "category": "ตลอดชีพ",
+  "highlight": "ประกันตลอดชีพ แบบมีผลตอบแทนตามดัชนีอ้างอิง เพื่อส่งต่อมรดกให้คนที่คุณรัก ได้เต็มจำนวน โดยไม่ต้องกังวลเรื่องการถูกจัดเก็บภาษีมรดก และมีผลตอบแทนตามดัชนีอ้างอิง",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/worldclass-legacy-99-5-index-linked",
+  "show": true
+ },
+ {
+  "id": 18,
+  "name": "โกลบอล เซฟวิ่งส์ พลัส 15/8 (Index Linked)",
+  "category": "สะสมทรัพย์",
+  "highlight": "แบบประกันสะสมทรัพย์ โกลบอล เซฟวิ่งส์ พลัส 15/8 | ยกระดับแผนการออม สู่โอกาสรับผลตอบแทนระดับโลก",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/global-saving-plus-15-8-index-linked",
+  "show": true
+ },
+ {
+  "id": 19,
+  "name": "โกลบอล เซฟวิ่งส์ พลัส 25/5 (Index Linked)",
+  "category": "สะสมทรัพย์",
+  "highlight": "แบบประกันสะสมทรัพย์ โกลบอล เซฟวิ่งส์ พลัส 25/5",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/global-saving-plus-25-5-index-linked",
+  "show": true
+ },
+ {
+  "id": 20,
+  "name": "กรุงไทย ซุปเปอร์ เซฟ 16/5",
+  "category": "สะสมทรัพย์",
+  "highlight": "จ่ายเบี้ยฯ สั้นเพียง 5 ปี รับความคุ้มครองยาวถึง 16 ปี การันตีเงินคืนทุกปี ตั้งแต่สิ้นปีกรมธรรม์แรก พร้อมรับเงินก้อนใหญ่เมื่อครบกำหนดสัญญาอีก 559% ของจำนวนเงินเอาประกันภัย",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/krungthai-super-save-16-5",
+  "show": true
+ },
+ {
+  "id": 21,
+  "name": "LifePlus+ Saver",
+  "category": "สะสมทรัพย์",
+  "highlight": "ประกันสะสมทรัพย์แผนการออมก้าวแรกสำหรับผู้เริ่มต้นชีวิตทำงานที่ต้องการสร้างวินัยการออม ให้เหมาะกับแต่ละช่วงชีวิตของคุณ",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/lifeplus-saver",
+  "show": true
+ },
+ {
+  "id": 22,
+  "name": "Worldclass Ready 16/6 (Index Linked)",
+  "category": "สะสมทรัพย์",
+  "highlight": "ประกันสะสมทรัพย์ รับผลตอบแทนจากดัชนีระดับโลก คุ้ม 3 ต่อ พร้อมคุ้มครองชีวิต นำไปลดหย่อนภาษีได้ สูงสุด 100,000 บาทต่อปี และได้รับเงินคืนทุกปีของจำนวนเงินเอาประกันภัย",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/worldclass-ready-16-6",
+  "show": true
+ },
+ {
+  "id": 23,
+  "name": "เวิลด์คลาส เซฟเวอร์ 12/5 (Index Linked)",
+  "category": "สะสมทรัพย์",
+  "highlight": "ประกันสะสมทรัพย์ ประกันมีผลตอบแทน BNP MAD 5 AF Index ประกันแบบ index link",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/worldclass-saver-12-5-index-linked",
+  "show": true
+ },
+ {
+  "id": 24,
+  "name": "iLink",
+  "category": "ควบการลงทุน",
+  "highlight": "iLink ประกันชีวิตควบการลงทุน เพื่อคนที่คุณรัก วางแผนความมั่นคงได้ดั่งใจ คุ้มครองสูง เพิ่มมูลค่าทางการเงิน พร้อมลดหย่อนภาษี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/ilink",
+  "show": true
+ },
+ {
+  "id": 25,
+  "name": "iInvest",
+  "category": "ควบการลงทุน",
+  "highlight": "iinvest ประกันชีวิตควบการลงทุนจากกรุงไทย-แอกซ่า ชำระเบี้ยครั้งเดียว วางแผนส่งต่อมรดกอย่างมั่นคง พร้อมลดหย่อนภาษีได้ตามเงื่อนไข",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/saving-for-legacy/iinvest",
+  "show": true
+ },
+ {
+  "id": 26,
+  "name": "iWealthy",
+  "category": "ควบการลงทุน",
+  "highlight": "iWealthy | ประกันชีวิตควบการลงทุน |ชำระเบี้ยรายงวด สะสมความมั่งคั่งอย่างมั่นคง คุ้มครองชีวิต 120% เลือกกองทุนเอง พร้อมลดหย่อนภาษี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/saving-for-retirement/iwealthy",
+  "show": true
+ },
+ {
+  "id": 27,
+  "name": "บำนาญ สมาร์ท 95",
+  "category": "บำนาญ",
+  "highlight": "เลือกรับบำนาญได้ตั้งแต่ 55-70 ปี คุ้มครองถึง 95 ปี จ่ายเบี้ยฯ ยืดหยุ่น 6 ปี หรือถึง 70 ปี รับเงินบำนาญสูงสุด 30% ของทุนประกัน พร้อมลดหย่อนภาษีได้สูงสุด 300,000 บาทต่อปี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/saving-for-retirement/bumnan-smart-95",
+  "show": true
+ },
+ {
+  "id": 28,
+  "name": "RetireReady 85",
+  "category": "บำนาญ",
+  "highlight": "เพราะไม่มีคำว่าสาย สำหรับการเริ่มต้นวางแผนอนาคต",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/saving-for-retirement/retireready85-6",
+  "show": true
+ },
+ {
+  "id": 29,
+  "name": "PA Classic",
+  "category": "อุบัติเหตุ",
+  "highlight": "ประกันอุบัติเหตุส่วนบุคคล คุ้มครอง 24 ชม. ทั่วโลก ครอบคลุมมอเตอร์ไซค์ ถูกทำร้าย ค่ารักษาพยาบาล ทุพพลภาพ เพิ่มวงเงินคุ้มครองทุกปี",
+  "premium": "[รอยืนยัน]",
+  "url": "https://www.krungthai-axa.co.th/th/products/life-accident-and-critical-insurance/pa-classic",
+  "show": true
+ }
+]
