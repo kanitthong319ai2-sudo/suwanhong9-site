@@ -60,5 +60,29 @@
     "title": "ร่วมเป็นตัวแทนประกันชีวิตกับเรา",
     "text": "สมัครเป็นตัวแทนประกันชีวิตกรุงไทย-แอกซ่า กับหน่วยสุวรรณหงส์ 9 [รอยืนยัน: สิทธิประโยชน์/คุณสมบัติ]"
   },
-  "aboutImage": ""
+  "aboutImage": "",
+  "awardsTitle": "รางวัลแห่งความสำเร็จของหน่วย",
+  "awards": [
+    {
+      "badge": "TNQA 2026",
+      "title": "ติดคุณวุฒิตัวแทนคุณภาพดีเด่นแห่งชาติ TNQA",
+      "subtitle": "Thailand National Quality Awards ประจำปี 2569 ครั้งที่ 43",
+      "image": "images/award-tnqa-2569.jpg",
+      "alt": "ประกาศแสดงความยินดี TNQA 2026 คุณพิมพ์ประภา แซ่บี หน่วยสุวรรณหงส์ 9"
+    },
+    {
+      "badge": "GOLD LEVEL",
+      "title": "Achieve Gold Level ผลงานหน่วยตรง",
+      "subtitle": "RAM 08 Monthly Achievement ประจำเดือนพฤษภาคม 2569",
+      "image": "images/award-gold-2569-05.jpg",
+      "alt": "เกียรติบัตร Achieve Gold Level RAM 08 ประจำเดือนพฤษภาคม 2569 หน่วยสุวรรณหงส์ 9"
+    },
+    {
+      "badge": "TOP APE",
+      "title": "TOP APE อันดับ 3",
+      "subtitle": "ประจำเดือนสิงหาคม 2569",
+      "image": "images/award-top-ape-2569-08.jpg",
+      "alt": "ประกาศแสดงความยินดี TOP APE อันดับ 3 ประจำเดือนสิงหาคม 2569 ผู้จัดการตัวแทนหน่วยสุวรรณหงส์ 9"
+    }
+  ]
 }

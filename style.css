@@ -221,3 +221,20 @@ figcaption::before,figcaption::after{content:"";display:inline-block;width:26px;
 .agent-fig{margin:0 auto 28px;max-width:860px}
 @media (max-width:860px){.hero-fig{order:-1;justify-self:center;max-width:420px}}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-fig{order:-1;justify-self:center;max-width:440px}.hero{padding-top:36px}}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.award{font:inherit;color:var(--ink);text-align:left;cursor:zoom-in;padding:0;border-radius:var(--r);overflow:hidden;border:1.5px solid #f5b30088;background:linear-gradient(180deg,#0c2250,#08183b);box-shadow:0 0 26px #f5b30122;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.award:hover{transform:translateY(-5px);box-shadow:0 12px 38px #f5b30140}
+.award-img{display:block;aspect-ratio:4/3;background:radial-gradient(circle at 50% 30%,#12409a,#06143b);position:relative}
+.award-img img{width:100%;height:100%;object-fit:contain;display:block}
+.award-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px}
+.badge{align-self:flex-start;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b2a00;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:3px 14px;border-radius:999px}
+.award strong{color:#fff;font-size:1.08rem;line-height:1.45}
+.award small{color:var(--mut);font-size:.9rem}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(2,8,22,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(94vw,1200px);max-height:90vh;border-radius:14px;box-shadow:0 0 60px #000c;background:#fff}
+.lb-close{position:absolute;top:14px;right:18px;font-size:2.2rem;line-height:1;background:#ffffff1f;border:1px solid #ffffff44;color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer}
+.awards{align-items:start}
+@media (max-width:860px){.award-img{aspect-ratio:auto;max-height:none}.award-img img{height:auto}}

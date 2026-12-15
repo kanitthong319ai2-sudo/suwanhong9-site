@@ -124,5 +124,24 @@ function reveal(){
     ...(k.officePhone?[['phone','โทรศัพท์สำนักงาน',isNum(k.officePhone)?`<a href="tel:${esc(k.officePhone.replace(/[^0-9+]/g,''))}">${esc(k.officePhone)}</a>`:esc(k.officePhone)]]:[]),
     ['line','LINE',esc(k.line)],['facebook','Facebook',esc(k.facebook)],['address','ที่อยู่',esc(k.address)],['hours','เวลาทำการ',esc(k.hours)]];
   $('#contactBox').innerHTML=items.map(([i,l,v])=>`<div class="c-card reveal"><span class="ico">${CONTACT_ICONS[i]}</span><div><small>${l}</small><strong>${v}</strong></div></div>`).join('');
+  if(u.awardsTitle)$('#awardsTitle').textContent=u.awardsTitle;
+  const aw=u.awards||[];
+  if(!aw.length)$('#awards').hidden=true;
+  $('#awards-grid').innerHTML=aw.map((a,i)=>`<button class="award reveal" data-i="${i}" aria-label="ดูภาพขนาดใหญ่: ${esc(a.title)}">
+    <span class="award-img"><img src="${esc(a.image)}" alt="${esc(a.alt||a.title)}" loading="lazy"></span>
+    <span class="award-body"><span class="badge">${esc(a.badge)}</span><strong>${esc(a.title)}</strong><small>${esc(a.subtitle)}</small></span></button>`).join('');
+  window.__awards=aw;
   plans=await loadPlans();renderCats();renderPlans();renderPicked();reveal();
+})();
+
+// lightbox
+(function(){
+  const lb=document.getElementById('lightbox'),img=document.getElementById('lbImg');let last=null;
+  const close=()=>{lb.hidden=true;img.src='';document.body.style.overflow='';last&&last.focus()};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('.award');
+    if(a){const d=(window.__awards||[])[a.dataset.i];if(!d)return;last=a;img.src=d.image;img.alt=d.alt||d.title;lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbClose').focus();return}
+    if(e.target===lb||e.target.id==='lbClose')close();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
 })();

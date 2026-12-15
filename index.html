@@ -20,7 +20,7 @@
       <span id="brand">หน่วยสุวรรณหงส์ 9</span></a>
     <button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="nav">
-      <a href="#plans">แบบประกัน</a><a href="#interest">ฝากข้อมูล</a><a href="#about">เกี่ยวกับเรา</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a>
+      <a href="#plans">แบบประกัน</a><a href="#interest">ฝากข้อมูล</a><a href="#about">เกี่ยวกับเรา</a><a href="#awards">รางวัล</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a>
     </nav>
   </div>
 </header>
@@ -109,6 +109,14 @@
   </div>
 </section>
 
+<section id="awards" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">ผลงานของเรา</span><h2 id="awardsTitle">รางวัลแห่งความสำเร็จของหน่วย</h2>
+      <p class="sub">เกียรติบัตรและประกาศผลงานที่ได้รับ แตะภาพเพื่อดูขนาดใหญ่</p></div>
+    <div class="awards" id="awards-grid"></div>
+  </div>
+</section>
+
 <section id="agent" class="sec">
   <div class="wrap">
     <figure class="agent-fig reveal">
@@ -137,6 +145,10 @@
 <footer><div class="wrap">
   <p>เว็บไซต์นี้จัดทำโดยตัวแทน เพื่อให้ข้อมูลเบื้องต้นเท่านั้น ไม่ใช่เว็บไซต์ทางการของบริษัท รายละเอียดความคุ้มครอง เบี้ย และเงื่อนไขเป็นไปตามกรมธรรม์และข้อมูลทางการของ <a href="https://www.krungthai-axa.co.th" target="_blank" rel="noopener">กรุงไทย-แอกซ่า ประกันชีวิต</a> การทำประกันมีค่าใช้จ่ายและเงื่อนไข ควรศึกษารายละเอียดก่อนตัดสินใจ <em class="todo">[รอยืนยัน: ข้อความกำกับตามข้อกำหนดบริษัท/คปภ.]</em></p>
 </div></footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
+  <button class="lb-close" id="lbClose" aria-label="ปิด">&times;</button>
+  <img id="lbImg" alt="">
+</div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
