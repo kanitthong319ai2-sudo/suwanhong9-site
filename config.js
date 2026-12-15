@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   // ถ้าอยากแก้แบบประกันใน Google Sheet: Publish to web เป็น CSV แล้วใส่ลิงก์ที่นี่ (เว้นว่าง = ใช้ data/plans.json)
   PLANS_CSV_URL: "",
   // ปลายทางรับฟอร์ม "สนใจแบบประกัน" (Apps Script web app ที่เขียนลง Sheet) เว้นว่าง = ยังไม่เปิดรับ
-  LEAD_ENDPOINT: "",
+  LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbxeVhlxvT0yd0BmOzLlztbwq1872aMt5otfDrv5he7CH-3sAjrMAmiJ6PwESlJHkSRKlA/exec",
   // เบอร์ Call Center ของบริษัท (แสดงบนเว็บทางการ)
   COMPANY_HOTLINE: "1159"
 };
