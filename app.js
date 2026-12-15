@@ -146,3 +146,26 @@ function reveal(){
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
 })();
+
+// ปุ่ม Admin: รหัสผู้ดูแลไม่ถูกเก็บในโค้ด ผู้ดูแลพิมพ์เองทุกครั้ง (หรือจำไว้ในเบราว์เซอร์ของตัวเองถ้าติ๊ก)
+(function(){
+  const m=document.getElementById('adminModal'),key=document.getElementById('adminKey'),rem=document.getElementById('adminRemember'),msg=document.getElementById('adminMsg');
+  const K='suwanhong9_admin_key';let opener=null;
+  const open=e=>{opener=e.currentTarget;m.hidden=false;document.body.style.overflow='hidden';msg.textContent='';
+    document.getElementById('adminAgent').href=C.AGENT_APP_URL+'?page=admin';
+    try{const v=localStorage.getItem(K);key.value=v||'';rem.checked=!!v}catch(_){}
+    key.focus()};
+  const close=()=>{m.hidden=true;key.value='';document.body.style.overflow='';opener&&opener.focus()};
+  ['adminBtn','adminBtn2'].forEach(id=>document.getElementById(id).addEventListener('click',open));
+  document.getElementById('adminClose').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+  document.getElementById('adminLeadForm').addEventListener('submit',e=>{
+    e.preventDefault();const k=key.value.trim();
+    if(!C.LEAD_ENDPOINT){msg.textContent='ยังไม่ได้ตั้งค่าปลายทางรับฟอร์ม';return}
+    if(!k){msg.textContent='กรุณาใส่รหัสผู้ดูแล';return}
+    try{rem.checked?localStorage.setItem(K,k):localStorage.removeItem(K)}catch(_){}
+    window.open(C.LEAD_ENDPOINT+'?admin='+encodeURIComponent(k),'_blank','noopener');
+    msg.textContent='เปิดหน้าหลังบ้านในแท็บใหม่แล้ว';key.value='';
+  });
+})();

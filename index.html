@@ -20,7 +20,7 @@
       <span id="brand">หน่วยสุวรรณหงส์ 9</span></a>
     <button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="nav">
-      <a href="#plans">แบบประกัน</a><a href="#interest">ฝากข้อมูล</a><a href="#about">เกี่ยวกับเรา</a><a href="#awards">รางวัล</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a>
+      <a href="#plans">แบบประกัน</a><a href="#interest">ฝากข้อมูล</a><a href="#about">เกี่ยวกับเรา</a><a href="#awards">รางวัล</a><a href="#agent">สมัครตัวแทน</a><a href="#contact">ติดต่อ</a><button type="button" class="nav-admin" id="adminBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Admin</button>
     </nav>
   </div>
 </header>
@@ -144,7 +144,22 @@
 
 <footer><div class="wrap">
   <p>เว็บไซต์นี้จัดทำโดยตัวแทน เพื่อให้ข้อมูลเบื้องต้นเท่านั้น ไม่ใช่เว็บไซต์ทางการของบริษัท รายละเอียดความคุ้มครอง เบี้ย และเงื่อนไขเป็นไปตามกรมธรรม์และข้อมูลทางการของ <a href="https://www.krungthai-axa.co.th" target="_blank" rel="noopener">กรุงไทย-แอกซ่า ประกันชีวิต</a> การทำประกันมีค่าใช้จ่ายและเงื่อนไข ควรศึกษารายละเอียดก่อนตัดสินใจ <em class="todo">[รอยืนยัน: ข้อความกำกับตามข้อกำหนดบริษัท/คปภ.]</em></p>
+  <p class="foot-admin"><button type="button" class="linklike" id="adminBtn2">เข้าสู่ระบบหลังบ้าน (Admin)</button></p>
 </div></footer>
+<div class="lightbox modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-card">
+    <button class="lb-close" id="adminClose" type="button" aria-label="ปิด">&times;</button>
+    <h3 id="adminTitle">เข้าสู่ระบบหลังบ้าน</h3>
+    <p class="note">สำหรับเจ้าของหน่วยเท่านั้น</p>
+    <a class="btn solid" id="adminAgent" target="_blank" rel="noopener">ผู้สมัครตัวแทน</a>
+    <form id="adminLeadForm" autocomplete="off">
+      <label>ผู้สนใจประกัน (ใส่รหัสผู้ดูแล)<input type="password" id="adminKey" placeholder="รหัสผู้ดูแล" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="adminRemember"><span>จำรหัสไว้ในเบราว์เซอร์เครื่องนี้ (ไม่ควรติ๊กบนเครื่องสาธารณะ)</span></label>
+      <button class="btn gold" type="submit">ดูผู้สนใจประกัน</button>
+      <div id="adminMsg" role="status"></div>
+    </form>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
   <button class="lb-close" id="lbClose" aria-label="ปิด">&times;</button>
   <img id="lbImg" alt="">
