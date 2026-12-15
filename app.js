@@ -150,7 +150,7 @@ function reveal(){
 // ปุ่ม Admin: ต้องใส่รหัสผ่านก่อน ลิงก์หลังบ้านถูกเข้ารหัส (AES-GCM) ถอดได้เมื่อรหัสผ่านถูกเท่านั้น
 (function(){
   const m=document.getElementById('adminModal'),gate=document.getElementById('adminGate'),links=document.getElementById('adminLinks'),
-    pass=document.getElementById('adminPass'),msg=document.getElementById('adminMsg');let opener=null;
+    pass=document.getElementById('adminPass'),msg=document.getElementById('adminMsg'),pf=document.getElementById('pwForm');let opener=null,cur=null;
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   async function unlock(pw){
     const V=C.ADMIN_VAULT;if(!V)throw new Error('novault');
@@ -159,7 +159,7 @@ function reveal(){
     const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.iv)},key,b64(V.data));
     return new TextDecoder().decode(buf);
   }
-  const reset=()=>{gate.hidden=false;links.hidden=true;pass.value='';msg.textContent='';document.getElementById('adminLeads').removeAttribute('href')};
+  const reset=()=>{cur=null;pf.hidden=true;pf.reset();document.getElementById('pwOut').hidden=true;document.getElementById('pwMsg').textContent='';gate.hidden=false;links.hidden=true;pass.value='';msg.textContent='';document.getElementById('adminLeads').removeAttribute('href')};
   const open=e=>{opener=e.currentTarget;reset();m.hidden=false;document.body.style.overflow='hidden';pass.focus()};
   const close=()=>{m.hidden=true;reset();document.body.style.overflow='';opener&&opener.focus()};
   ['adminBtn','adminBtn2'].forEach(id=>document.getElementById(id).addEventListener('click',open));
@@ -169,10 +169,33 @@ function reveal(){
   gate.addEventListener('submit',async e=>{
     e.preventDefault();const pw=pass.value;if(!pw){msg.textContent='กรุณาใส่รหัสผ่าน';return}
     msg.textContent='กำลังตรวจสอบ...';
-    try{const url=await unlock(pw);
+    try{const url=await unlock(pw);cur=url;
       document.getElementById('adminLeads').href=url;
       document.getElementById('adminAgent').href=C.AGENT_APP_URL+'?page=admin';
       gate.hidden=true;links.hidden=false;pass.value='';msg.textContent='';
     }catch(_){msg.textContent='รหัสผ่านไม่ถูกต้อง';pass.select()}
   });
+  // เปลี่ยนรหัสผ่าน: เข้ารหัสลิงก์ใหม่ในเบราว์เซอร์นี้ ไม่ส่งรหัสไปที่ใด
+  const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+  document.getElementById('pwToggle').addEventListener('click',()=>{pf.hidden=!pf.hidden;if(!pf.hidden)document.getElementById('pwNew').focus()});
+  pf.addEventListener('submit',async e=>{
+    e.preventDefault();const p1=document.getElementById('pwNew').value,p2=document.getElementById('pwNew2').value,pm=document.getElementById('pwMsg');
+    if(!cur){pm.textContent='กรุณาปลดล็อกด้วยรหัสเดิมก่อน';return}
+    if(p1.length<12){pm.textContent='รหัสผ่านต้องยาวอย่างน้อย 12 ตัว';return}
+    if(p1!==p2){pm.textContent='รหัสผ่านสองช่องไม่ตรงกัน';return}
+    pm.textContent='กำลังสร้าง...';
+    const iter=250000,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p1),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(cur));
+    const V={iter,salt:b64e(salt),iv:b64e(iv),data:b64e(data)};
+    const old=C.ADMIN_VAULT;C.ADMIN_VAULT=V;let ok=false;try{ok=(await unlock(p1))===cur}catch(_){}C.ADMIN_VAULT=old;
+    if(!ok){pm.textContent='สร้างไม่สำเร็จ ลองใหม่อีกครั้ง';return}
+    document.getElementById('pwLine').value=`  ADMIN_VAULT: {iter:${iter},salt:"${V.salt}",iv:"${V.iv}",data:"${V.data}"},`;
+    document.getElementById('pwOut').hidden=false;pm.textContent='สร้างแล้ว (รหัสเดิมยังใช้ได้จนกว่าจะบันทึกไฟล์)';
+    document.getElementById('pwNew').value='';document.getElementById('pwNew2').value='';
+  });
+  document.getElementById('pwCopy').addEventListener('click',async()=>{const t=document.getElementById('pwLine');
+    try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}
+    document.getElementById('pwMsg').textContent='คัดลอกแล้ว'});
 })();

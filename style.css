@@ -259,3 +259,10 @@ input[type=password]:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3
 #adminMsg{min-height:1.2em;font-size:.92rem;color:var(--gold)}
 .modal-card form{border-top:0;padding-top:0}
 #adminLinks[hidden],#adminGate[hidden]{display:none}
+#pwForm{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+#pwForm[hidden],#pwOut[hidden]{display:none}
+#pwOut{display:grid;gap:10px}
+#pwLine{width:100%;font:12px/1.4 ui-monospace,monospace;color:#cfe0ff;background:#06143399;border:1.5px solid #ffffff2e;border-radius:12px;padding:10px;resize:none;word-break:break-all}
+#pwMsg{min-height:1.2em;font-size:.92rem;color:var(--gold)}
+#pwToggle{justify-self:center}
+.modal-card{max-height:92vh;overflow:auto}
