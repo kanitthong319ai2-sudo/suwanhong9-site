@@ -39,7 +39,7 @@ $('#leadForm').addEventListener('submit',async e=>{
   m.textContent='กำลังส่ง...';
   try{
     await fetch(C.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({
-      name:$('#fName').value,phone:$('#fPhone').value,time:$('#fTime').value,note:$('#fNote').value,plans:[...chosen],pdpa:true,at:new Date().toISOString()})});
+      name:$('#fName').value,phone:$('#fPhone').value,time:$('#fTime').value,note:$('#fNote').value,plans:[...chosen],website:$('#fWeb').value,pdpa:true,at:new Date().toISOString()})});
     m.textContent='ส่งเรียบร้อย ทีมงานจะติดต่อกลับค่ะ/ครับ';e.target.reset();chosen.clear();$('#picked').textContent='ยังไม่ได้เลือก';renderPlans();
   }catch(err){m.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่หรือติดต่อทีมงานโดยตรง'}
 });
